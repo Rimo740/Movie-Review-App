@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Make body text black by default */
+html, body, #root { color: #000; }
+
+/* Glossy background */
+:root{
+  --g1: rgba(255,122,182,0.12);
+  --g2: rgba(125,211,252,0.10);
+}
+
+.bg-hero{
+  background-image:
+    radial-gradient(1200px 600px at 10% 20%, var(--g2), transparent 12%),
+    radial-gradient(1000px 500px at 90% 80%, var(--g1), transparent 12%),
+    linear-gradient(135deg, rgba(99,102,241,0.03), rgba(139,92,246,0.02));
+  background-blend-mode: overlay, overlay, normal;
+}
+
+/* Glass card style helper */
+.card-glossy {
+  background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 6px 30px rgba(2,6,23,0.08);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+/* Focus outlines (dark tint) */
+button:focus, input:focus, textarea:focus { outline: 2px solid rgba(0,0,0,0.12); outline-offset: 2px }
+
+/* Small utility to clip long descriptions (requires tailwind line-clamp plugin for full support) */
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
